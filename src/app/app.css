@@ -1,0 +1,14 @@
+header {
+  background-color: #0097a7;
+  color: white;
+  padding: 10px 20px;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+header i {
+  margin-right: 10px;
+  font-size: 1.8rem;
+}

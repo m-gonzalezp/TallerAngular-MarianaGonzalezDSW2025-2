@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <div class="row">
+    <!-- Tabla -->
+    <div class="col-md-8">
+      <table class="table table-hover table-bordered align-middle custom-table">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+          <th>Name</th>
+          <th>Channel</th>
+          <th>Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let serie of series" (click)="onSelect(serie)" style="cursor:pointer;">
+            <td>{{ serie.id}}</td>
+            <td>{{ serie.name }}</td>
+            <td>{{ serie.channel }}</td>
+            <td>{{ serie.seasons }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fw-semibold mt-3">Seasons average: {{ averageSeasons | number:'1.0-0' }}</p>
+    </div>
+
+    <!-- Card de detalle -->
+    <div class="col-md-4" *ngIf="selectedSerie">
+      <div class="card detail-card">
+        <img [src]="selectedSerie.poster" class="card-img-top" alt="{{ selectedSerie.name }}">
+        <div class="card-body">
+          <h5>{{selectedSerie.name}}</h5>
+          <p><strong>Descripción:</strong> {{ selectedSerie.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
